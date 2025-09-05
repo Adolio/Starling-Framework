@@ -700,7 +700,7 @@ package starling.assets
          *  start with the given prefix. If 'recursive' is true, the method will traverse included
          *  texture atlases and asset managers. */
         public function getAssetNames(assetType:String, prefix:String="", recursive:Boolean=true,
-                                      out:Vector.<String>=null):Vector.<String>
+                                      out:Vector.<String>=null, sortResult:Boolean = true):Vector.<String>
         {
             out ||= new Vector.<String>();
 
@@ -710,7 +710,7 @@ package starling.assets
                 if (managerStore)
                 {
                     for each (var manager:AssetManager in managerStore)
-                        manager.getAssetNames(assetType, prefix, true, out);
+                        manager.getAssetNames(assetType, prefix, true, out, sortResult);
                 }
 
                 if (assetType == AssetType.TEXTURE)
@@ -724,8 +724,11 @@ package starling.assets
                 }
             }
 
-            getDictionaryKeys(_assets[assetType], prefix, out);
-            out.sort(Array.CASEINSENSITIVE);
+            getDictionaryKeys(_assets[assetType], prefix, out, sortResult);
+
+            if (sortResult)
+                out.sort(Array.CASEINSENSITIVE);
+
             return out;
         }
 
@@ -768,9 +771,9 @@ package starling.assets
 
         /** Returns all texture names that start with a certain string, sorted alphabetically.
          *  Includes textures stored inside atlases. */
-        public function getTextureNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getTextureNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.TEXTURE, prefix, true, out);
+            return getAssetNames(AssetType.TEXTURE, prefix, true, out, sortResult);
         }
 
         /** Returns a texture atlas with a certain name, or null if it's not found. */
@@ -781,9 +784,9 @@ package starling.assets
 
         /** Returns all texture atlas names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getTextureAtlasNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getTextureAtlasNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.TEXTURE_ATLAS, prefix, true, out);
+            return getAssetNames(AssetType.TEXTURE_ATLAS, prefix, true, out, sortResult);
         }
 
         /** Returns a sound with a certain name, or null if it's not found. */
@@ -794,9 +797,9 @@ package starling.assets
 
         /** Returns all sound names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getSoundNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getSoundNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.SOUND, prefix, true, out);
+            return getAssetNames(AssetType.SOUND, prefix, true, out, sortResult);
         }
 
         /** Generates a new SoundChannel object to play back the sound. This method returns a
@@ -817,9 +820,9 @@ package starling.assets
 
         /** Returns all XML names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getXmlNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getXmlNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.XML_DOCUMENT, prefix, true, out);
+            return getAssetNames(AssetType.XML_DOCUMENT, prefix, true, out, sortResult);
         }
 
         /** Returns an object with a certain name, or null if it's not found. Enqueued JSON
@@ -831,9 +834,9 @@ package starling.assets
 
         /** Returns all object names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getObjectNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getObjectNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.OBJECT, prefix, true, out);
+            return getAssetNames(AssetType.OBJECT, prefix, true, out, sortResult);
         }
 
         /** Returns a byte array with a certain name, or null if it's not found. */
@@ -844,9 +847,9 @@ package starling.assets
 
         /** Returns all byte array names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getByteArrayNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getByteArrayNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.BYTE_ARRAY, prefix, true, out);
+            return getAssetNames(AssetType.BYTE_ARRAY, prefix, true, out, sortResult);
         }
 
         /** Returns a bitmap font with a certain name, or null if it's not found. */
@@ -857,9 +860,9 @@ package starling.assets
 
         /** Returns all bitmap font names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getBitmapFontNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getBitmapFontNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.BITMAP_FONT, prefix, true, out);
+            return getAssetNames(AssetType.BITMAP_FONT, prefix, true, out, sortResult);
         }
 
         /** Returns an asset manager with a certain name, or null if it's not found. */
@@ -870,9 +873,9 @@ package starling.assets
 
         /** Returns all asset manager names that start with a certain string, sorted alphabetically.
          *  If you pass an <code>out</code>-vector, the names will be added to that vector. */
-        public function getAssetManagerNames(prefix:String="", out:Vector.<String>=null):Vector.<String>
+        public function getAssetManagerNames(prefix:String="", out:Vector.<String>=null, sortResult:Boolean=true):Vector.<String>
         {
-            return getAssetNames(AssetType.ASSET_MANAGER, prefix, true, out);
+            return getAssetNames(AssetType.ASSET_MANAGER, prefix, true, out, sortResult);
         }
 
         /** Removes a certain texture, optionally disposing it. */
@@ -1022,7 +1025,7 @@ package starling.assets
         }
 
         private static function getDictionaryKeys(dictionary:Dictionary, prefix:String="",
-                                                  out:Vector.<String>=null):Vector.<String>
+                                                  out:Vector.<String>=null, sortResult:Boolean = true):Vector.<String>
         {
             if (out == null) out = new <String>[];
             if (dictionary)
@@ -1031,7 +1034,8 @@ package starling.assets
                     if (name.indexOf(prefix) == 0)
                         out[out.length] = name; // avoid 'push'
 
-                out.sort(Array.CASEINSENSITIVE);
+                if (sortResult)
+                    out.sort(Array.CASEINSENSITIVE);
             }
             return out;
         }
